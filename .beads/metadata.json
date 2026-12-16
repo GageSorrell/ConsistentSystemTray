@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "ConsistentSystemTray",
+  "project_id": "fb5e8410-2779-4331-9350-fb023fe43ac7"
+}
