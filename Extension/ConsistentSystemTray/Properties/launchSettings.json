@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "ConsistentSystemTray (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "ConsistentSystemTray (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

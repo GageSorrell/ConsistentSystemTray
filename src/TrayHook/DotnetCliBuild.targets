@@ -1,0 +1,35 @@
+<Project>
+  <!--
+    Imported only under `dotnet build` (.NET MSBuild). The Visual Studio C++ build
+    tasks are .NET Framework assemblies and cannot run there, so Build, Rebuild and
+    Clean hand this project to the Visual Studio MSBuild.exe instead. Evaluation-only
+    targets (GetTargetPath and friends) still come from Microsoft.Cpp.targets.
+  -->
+  <PropertyGroup>
+    <_CstVsMSBuildExe>$([MSBuild]::EnsureTrailingSlash('$(_CstVsRoot)'))MSBuild\Current\Bin\amd64\MSBuild.exe</_CstVsMSBuildExe>
+    <_CstVsMSBuildArgs>&quot;$(MSBuildProjectFullPath)&quot; -nologo -verbosity:minimal -p:Configuration=$(Configuration) -p:Platform=$(Platform)</_CstVsMSBuildArgs>
+  </PropertyGroup>
+
+  <Target Name="_CstCheckVsMSBuild">
+    <Error Condition="!Exists('$(_CstVsMSBuildExe)')"
+           Text="Visual Studio 2026 MSBuild.exe not found at '$(_CstVsMSBuildExe)'. Install the 'Desktop development with C++' workload or set VSINSTALLDIR." />
+  </Target>
+
+  <Target Name="Build" DependsOnTargets="_CstCheckVsMSBuild" Returns="@(_CstBuiltTarget)">
+    <Exec Command="&quot;$(_CstVsMSBuildExe)&quot; $(_CstVsMSBuildArgs) -t:Build" />
+    <ItemGroup>
+      <_CstBuiltTarget Include="$(TargetPath)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="Rebuild" DependsOnTargets="_CstCheckVsMSBuild" Returns="@(_CstBuiltTarget)">
+    <Exec Command="&quot;$(_CstVsMSBuildExe)&quot; $(_CstVsMSBuildArgs) -t:Rebuild" />
+    <ItemGroup>
+      <_CstBuiltTarget Include="$(TargetPath)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="Clean" DependsOnTargets="_CstCheckVsMSBuild">
+    <Exec Command="&quot;$(_CstVsMSBuildExe)&quot; $(_CstVsMSBuildArgs) -t:Clean" />
+  </Target>
+</Project>

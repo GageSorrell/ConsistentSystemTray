@@ -5,3 +5,12 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Build output
+[Bb]in/
+[Oo]bj/
+x64/
+.vs/
+*.user
+
+lucide

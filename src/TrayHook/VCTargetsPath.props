@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    `dotnet build` runs the .NET (Core) MSBuild, which does not know where the
+    Visual Studio C++ build targets live. Point VCTargetsPath at the VS 2026 (v18)
+    install so this project can be imported from the dotnet CLI.
+    Set the VSINSTALLDIR environment variable to override the probe.
+  -->
+  <PropertyGroup Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <_CstVsRoot Condition="'$(VSINSTALLDIR)' != ''">$(VSINSTALLDIR)</_CstVsRoot>
+    <_CstVsRoot Condition="'$(_CstVsRoot)' == '' and Exists('$(ProgramFiles)\Microsoft Visual Studio\18\Enterprise')">$(ProgramFiles)\Microsoft Visual Studio\18\Enterprise</_CstVsRoot>
+    <_CstVsRoot Condition="'$(_CstVsRoot)' == '' and Exists('$(ProgramFiles)\Microsoft Visual Studio\18\Professional')">$(ProgramFiles)\Microsoft Visual Studio\18\Professional</_CstVsRoot>
+    <_CstVsRoot Condition="'$(_CstVsRoot)' == '' and Exists('$(ProgramFiles)\Microsoft Visual Studio\18\Community')">$(ProgramFiles)\Microsoft Visual Studio\18\Community</_CstVsRoot>
+    <_CstVsRoot Condition="'$(_CstVsRoot)' == '' and Exists('$(ProgramFiles(x86))\Microsoft Visual Studio\18\BuildTools')">$(ProgramFiles(x86))\Microsoft Visual Studio\18\BuildTools</_CstVsRoot>
+    <VCTargetsPath Condition="'$(_CstVsRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(_CstVsRoot)'))MSBuild\Microsoft\VC\v180\</VCTargetsPath>
+  </PropertyGroup>
+</Project>
