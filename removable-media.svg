@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <mask id="badge-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect width="24" height="24" fill="#fff" stroke="none"/>
+      <path d="m14 19.5 2.75 2.75 5.25-5.25" stroke="#000" stroke-width="4.5"/>
+    </mask>
+  </defs>
+  <g mask="url(#badge-cut)">
+    <path d="M7.25 8.25V2.25a1.5 1.5 0 0 1 1.5-1.5h6.5a1.5 1.5 0 0 1 1.5 1.5v6"/>
+    <rect x="5.25" y="8.25" width="13.5" height="15" rx="2.5"/>
+  </g>
+  <rect x="9" y="4" width="2" height="2" fill="currentColor" stroke="none"/>
+  <rect x="13" y="4" width="2" height="2" fill="currentColor" stroke="none"/>
+  <path d="m14 19.5 2.75 2.75 5.25-5.25"/>
+</svg>
